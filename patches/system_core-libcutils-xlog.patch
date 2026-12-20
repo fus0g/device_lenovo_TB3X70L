@@ -1,0 +1,30 @@
+diff --git a/libcutils/Android.mk b/libcutils/Android.mk
+index 0963076..da69b81 100644
+--- a/libcutils/Android.mk
++++ b/libcutils/Android.mk
+@@ -32,7 +32,8 @@ commonSources := \
+ 	sched_policy.c \
+ 	iosched_policy.c \
+ 	str_parms.c \
+-	fs_config.c
++	fs_config.c \
++	xlog_stub.c
+ 
+ # some files must not be compiled when building against Mingw
+ # they correspond to features not used by our host development tools
+diff --git a/libcutils/xlog_stub.c b/libcutils/xlog_stub.c
+new file mode 100644
+index 0000000..6ea6952
+--- /dev/null
++++ b/libcutils/xlog_stub.c
+@@ -0,0 +1,10 @@
++/*
++ * MediaTek's libcutils/liblog export __xlog_buf_printf(), used by the XLOG*
++ * macros in the vendor blobs. CM13 has no such symbol; provide a no-op so the
++ * blobs link. Logging through xlog is simply dropped.
++ */
++int __xlog_buf_printf(int bufid, const void *xlog_record, ...) {
++    (void)bufid;
++    (void)xlog_record;
++    return 0;
++}

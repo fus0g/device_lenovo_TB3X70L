@@ -1,0 +1,1 @@
+add_lunch_combo cm_TB3X70L-userdebug

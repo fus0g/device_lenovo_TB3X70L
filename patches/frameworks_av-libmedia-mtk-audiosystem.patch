@@ -1,0 +1,51 @@
+diff --git a/media/libmedia/Android.mk b/media/libmedia/Android.mk
+index efcd541..28ed1be 100644
+--- a/media/libmedia/Android.mk
++++ b/media/libmedia/Android.mk
+@@ -28,6 +28,7 @@ LOCAL_SRC_FILES:= \
+     IHDCP.cpp \
+     AudioRecord.cpp \
+     AudioSystem.cpp \
++    mtk_audiosystem_stub.cpp \
+     mediaplayer.cpp \
+     IMediaCodecList.cpp \
+     IMediaHTTPConnection.cpp \
+diff --git a/media/libmedia/mtk_audiosystem_stub.cpp b/media/libmedia/mtk_audiosystem_stub.cpp
+new file mode 100644
+index 0000000..9577043
+--- /dev/null
++++ b/media/libmedia/mtk_audiosystem_stub.cpp
+@@ -0,0 +1,33 @@
++/*
++ * The MediaTek audio HAL (audio.primary.mt6735.so) links against voice-unlock
++ * extensions that MTK added to android::AudioSystem in their libmedia. CM13's
++ * libmedia has no such methods, so the HAL fails to dlopen. Provide no-op
++ * versions under the exact mangled names the HAL expects.
++ */
++extern "C" {
++int mtk_ReadRefFromRing(void *, unsigned int, void *)
++    __asm__("_ZN7android11AudioSystem15ReadRefFromRingEPvjS1_");
++int mtk_SetVoiceUnlockSRC(unsigned int, unsigned int)
++    __asm__("_ZN7android11AudioSystem17SetVoiceUnlockSRCEjj");
++int mtk_stopVoiceUnlockDL()
++    __asm__("_ZN7android11AudioSystem17stopVoiceUnlockDLEv");
++int mtk_startVoiceUnlockDL()
++    __asm__("_ZN7android11AudioSystem18startVoiceUnlockDLEv");
++int mtk_GetVoiceUnlockULTime(void *)
++    __asm__("_ZN7android11AudioSystem20GetVoiceUnlockULTimeEPv");
++int mtk_GetVoiceUnlockDLLatency()
++    __asm__("_ZN7android11AudioSystem23GetVoiceUnlockDLLatencyEv");
++int mtk_getVoiceUnlockDLInstance()
++    __asm__("_ZN7android11AudioSystem24getVoiceUnlockDLInstanceEv");
++int mtk_freeVoiceUnlockDLInstance()
++    __asm__("_ZN7android11AudioSystem25freeVoiceUnlockDLInstanceEv");
++
++int mtk_ReadRefFromRing(void *, unsigned int, void *) { return 0; }
++int mtk_SetVoiceUnlockSRC(unsigned int, unsigned int) { return 0; }
++int mtk_stopVoiceUnlockDL() { return 0; }
++int mtk_startVoiceUnlockDL() { return 0; }
++int mtk_GetVoiceUnlockULTime(void *) { return 0; }
++int mtk_GetVoiceUnlockDLLatency() { return 0; }
++int mtk_getVoiceUnlockDLInstance() { return 0; }
++int mtk_freeVoiceUnlockDLInstance() { return 0; }
++}
