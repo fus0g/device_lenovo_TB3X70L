@@ -12,6 +12,7 @@ Optional: copy your `adbkey.pub` to `rootdir/adb_keys` to pre-authorize adb.
 
 ## Working: boot, touch, display, nav bar overlay, Wi-Fi, mic, camera, audio HAL loads
 ## Known issues
-- NFC disabled (see device.mk). Stock app needs un-quickening; with it enabled the UI lagged and flickered pink.
+- NFC (MT6605) uses the stock MediaTek NFC app, repaired for CM13: dex recovered from the odex, un-quickened (8 `String.getBytes` call sites), re-signed with the platform key and stored uncompressed. Lives in `vendor/lenovo/TB3X70L/nfc/`.
+- MediaTek hardware VP9 decoder is disabled in `configs/media_codecs_mediatek_video.xml` (corrupt frames in Chromium); VP9 uses the software decoder. H.264 hardware decode is fine.
 - Wi-Fi HAL is a stub (non-fatal). SELinux permissive. Hardware overlays not used (GPU composition).
 - IMPORTANT: never let vold manage the internal eMMC (`msdc0`); the stock fstab entry made CM repartition and wipe the GPT.

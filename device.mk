@@ -77,6 +77,9 @@ DEVICE_PACKAGE_OVERLAYS += $(LOCAL_PATH)/overlay
 # Camcorder / camera quality profiles (the Camera app needs at least one supported video quality)
 PRODUCT_COPY_FILES += $(LOCAL_PATH)/configs/media_profiles.xml:system/etc/media_profiles.xml
 
+# Stock codec list with the broken MediaTek hardware VP9 decoder disabled (see the comment inside the file)
+PRODUCT_COPY_FILES += $(LOCAL_PATH)/configs/media_codecs_mediatek_video.xml:system/etc/media_codecs_mediatek_video.xml
+
 # Wi-Fi: CM13 only builds the supplicant when the device asks for it
 PRODUCT_PACKAGES += \
     wpa_supplicant \
@@ -85,9 +88,8 @@ PRODUCT_PACKAGES += \
     hostapd
 
 
-# NFC (MT6605) is DISABLED in this build: with the repaired stock NFC app installed the UI became very laggy and the
-# display flickered pink. See README.md. Stock Nfc.apk needs its dex un-quickened and re-signing to load on CM13.
-#PRODUCT_COPY_FILES += \
-#    vendor/lenovo/TB3X70L/nfc/Nfc.apk:system/priv-app/Nfc/Nfc.apk \
-#    vendor/lenovo/TB3X70L/nfc/lib/arm64/libmtknfc_dynamic_load_jni.so:system/priv-app/Nfc/lib/arm64/libmtknfc_dynamic_load_jni.so \
-#    vendor/lenovo/TB3X70L/nfc/lib/arm64/libnfc_mt6605_jni.so:system/priv-app/Nfc/lib/arm64/libnfc_mt6605_jni.so
+# MediaTek MT6605 NFC: stock NFC app, repaired for CM13 (dex recovered from the odex, un-quickened, re-signed with the platform key)
+PRODUCT_COPY_FILES += \
+    vendor/lenovo/TB3X70L/nfc/Nfc.apk:system/priv-app/Nfc/Nfc.apk \
+    vendor/lenovo/TB3X70L/nfc/lib/arm64/libmtknfc_dynamic_load_jni.so:system/priv-app/Nfc/lib/arm64/libmtknfc_dynamic_load_jni.so \
+    vendor/lenovo/TB3X70L/nfc/lib/arm64/libnfc_mt6605_jni.so:system/priv-app/Nfc/lib/arm64/libnfc_mt6605_jni.so

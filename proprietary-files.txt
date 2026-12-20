@@ -625,7 +625,6 @@ etc/media_codecs.xml
 etc/media_codecs_google_audio.xml
 etc/media_codecs_google_video_le.xml
 etc/media_codecs_mediatek_audio.xml
-etc/media_codecs_mediatek_video.xml
 etc/media_codecs_performance.xml
 etc/NumberHeadWithIDToByte
 etc/agps_profiles_conf2.xml
