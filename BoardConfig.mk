@@ -22,8 +22,14 @@ TARGET_USES_64_BIT_BINDER := true
 TARGET_SUPPORTS_32_BIT_APPS := true
 TARGET_SUPPORTS_64_BIT_APPS := true
 
-# Kernel: prebuilt stock kernel (DTB appended)
-TARGET_PREBUILT_KERNEL := $(LOCAL_PATH)/prebuilt/kernel
+# Kernel: built from source (kernel_lenovo_TB3X70L, branch lineage-13.0)
+# The bootloader (LK) supplies its own device tree, so no DTB is appended.
+TARGET_KERNEL_SOURCE := kernel/lenovo/TB3X70L
+TARGET_KERNEL_CONFIG := tb3x70l_defconfig
+TARGET_KERNEL_ARCH := arm64
+TARGET_KERNEL_CROSS_COMPILE_PREFIX := aarch64-linux-android-
+BOARD_KERNEL_IMAGE_NAME := Image.gz
+export KBUILD_BUILD_USER := caraxes
 BOARD_KERNEL_CMDLINE := bootopt=64S3,32N2,64N2 androidboot.selinux=permissive
 BOARD_KERNEL_BASE := 0x40000000
 BOARD_KERNEL_PAGESIZE := 2048
